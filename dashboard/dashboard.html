@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Intentional Internet | Options &amp; Analytics</title>
+  <!-- Compiled Tailwind CSS -->
+  <link rel="stylesheet" href="tailwind.css">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #f7f9fb;
+      color: #191c1e;
+    }
+    .chart-grid-line {
+      stroke: #e2e8f0;
+      stroke-width: 1;
+    }
+    .chart-bar {
+      transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ii-tab-panel {
+      display: none;
+    }
+    .ii-tab-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden bg-background text-on-background min-h-screen">
+
+  <!-- Side Navigation Shell -->
+  <aside class="h-screen w-64 fixed left-0 top-0 bg-primary border-r border-outline-variant flex flex-col py-lg px-md z-50">
+    <div class="mb-xxl flex flex-col items-center">
+      <img alt="Intentional Internet Logo" class="w-12 h-12 rounded-lg mb-md" src="../assets/icon-128.png"/>
+      <h1 class="font-headline-md text-headline-md font-bold text-on-primary text-center">Intentional Internet</h1>
+      <p class="font-label-sm text-label-sm text-on-primary-container tracking-widest mt-xs">CONTROL YOUR FOCUS</p>
+    </div>
+    
+    <nav class="flex-grow space-y-xs" id="ii-nav-container">
+      <!-- Analytics Dashboard (Active by default) -->
+      <button class="ii-nav-item flex w-full items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-all duration-200" data-tab="analytics">
+        <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        <span class="font-label-sm text-label-sm">Analytics Dashboard</span>
+      </button>
+      
+      <!-- Platform Rules -->
+      <button class="ii-nav-item flex w-full items-center gap-md px-md py-sm text-on-primary-fixed-variant hover:text-on-primary hover:bg-primary-container/50 transition-colors duration-200 rounded-lg" data-tab="platforms">
+        <span class="material-symbols-outlined" data-icon="rule">rule</span>
+        <span class="font-label-sm text-label-sm">Platform Rules</span>
+      </button>
+      
+      <!-- Custom Block Lists -->
+      <button class="ii-nav-item flex w-full items-center gap-md px-md py-sm text-on-primary-fixed-variant hover:text-on-primary hover:bg-primary-container/50 transition-colors duration-200 rounded-lg" data-tab="custom-rules">
+        <span class="material-symbols-outlined" data-icon="block">block</span>
+        <span class="font-label-sm text-label-sm">Custom Block Lists</span>
+      </button>
+      
+      <!-- Backup & Import -->
+      <button class="ii-nav-item flex w-full items-center gap-md px-md py-sm text-on-primary-fixed-variant hover:text-on-primary hover:bg-primary-container/50 transition-colors duration-200 rounded-lg" data-tab="backup">
+        <span class="material-symbols-outlined" data-icon="backup">backup</span>
+        <span class="font-label-sm text-label-sm">Backup &amp; Import</span>
+      </button>
+    </nav>
+    
+    <footer class="mt-auto pt-lg border-t border-white/10">
+      <button class="ii-nav-item flex w-full items-center gap-md px-md py-sm text-on-primary-fixed-variant hover:text-on-primary hover:bg-primary-container/50 transition-colors duration-200 rounded-lg" data-tab="help">
+        <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+        <span class="font-label-sm text-label-sm">Help &amp; Support</span>
+      </button>
+      <div class="px-md mt-lg opacity-50">
+        <p class="font-label-sm text-[10px] text-on-primary">v2.4.0 Zenith Stable</p>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <main class="ml-64 min-h-screen flex flex-col bg-background">
+    <!-- Top App Bar Shell -->
+    <header class="flex justify-between items-center px-lg h-20 sticky top-0 bg-surface z-40 border-b border-outline-variant">
+      <h2 id="ii-page-title" class="font-headline-lg text-headline-lg text-on-surface font-bold">Analytics Dashboard</h2>
+      <div class="flex items-center gap-lg">
+        <div class="flex items-center gap-sm px-md py-xs bg-primary/5 rounded-full" id="ii-status-badge">
+          <div class="w-2 h-2 rounded-full bg-primary animate-pulse" id="ii-status-dot"></div>
+          <span class="font-label-sm text-label-sm text-primary font-bold" id="ii-global-status-text">Focus Active</span>
+        </div>
+        <div class="flex items-center gap-md">
+          <button id="ii-header-settings" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="settings">settings</button>
+          <button id="ii-header-account" class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="account_circle">account_circle</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Canvas -->
+    <div class="max-w-container-max w-full mx-auto px-lg py-xl space-y-xl flex-grow box-border">
+      
+      <!-- TAB 1: Analytics Dashboard -->
+      <div id="ii-tab-analytics" class="ii-tab-panel active space-y-xl">
+        <!-- Hero Section: Focus Streak -->
+        <section class="relative bg-white border border-outline-variant rounded-xl p-xl overflow-hidden group">
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+            <div class="space-y-sm">
+              <div class="inline-flex px-md py-xs bg-primary-container/10 rounded-full">
+                <span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Focus Streak</span>
+              </div>
+              <h3 class="font-display-lg text-display-lg text-primary" id="ii-streak-count">1 Day</h3>
+              <p class="font-body-lg text-body-lg text-on-surface-variant max-w-[36rem]" id="ii-streak-message">
+                You are building a healthy relationship with the internet. Keep it up!
+              </p>
+            </div>
+            <div class="relative">
+              <div class="absolute inset-0 bg-primary/10 blur-2xl rounded-full scale-150 transition-transform group-hover:scale-[1.8] duration-700"></div>
+              <div class="relative w-24 h-24 flex items-center justify-center bg-white border border-primary/20 rounded-full">
+                <span class="material-symbols-outlined text-[48px] text-primary" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+              </div>
+            </div>
+          </div>
+          <!-- Atmospheric background element -->
+          <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-fixed/5 rounded-full blur-3xl"></div>
+        </section>
+
+        <!-- Metrics Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+          <!-- Card 1 -->
+          <div class="bg-white border border-outline-variant p-lg rounded-xl hover:border-primary transition-colors group">
+            <div class="flex justify-between items-start mb-md">
+              <span class="material-symbols-outlined text-primary-fixed-dim bg-primary/5 p-xs rounded-lg" data-icon="schedule">schedule</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Today</span>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Time Saved Today</p>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-headline-lg text-headline-lg text-primary" id="ii-metric-time-today">0</span>
+              <span class="font-body-md text-body-md text-on-surface-variant">min</span>
+            </div>
+            <p class="font-label-sm text-[10px] text-on-surface-variant/60 mt-md">Based on avoided feeds</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white border border-outline-variant p-lg rounded-xl hover:border-primary transition-colors">
+            <div class="flex justify-between items-start mb-md">
+              <span class="material-symbols-outlined text-primary-fixed-dim bg-primary/5 p-xs rounded-lg" data-icon="savings">savings</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Lifetime</span>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Total Time Saved</p>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-headline-lg text-headline-lg text-primary" id="ii-metric-time-total">0</span>
+              <span class="font-body-md text-body-md text-on-surface-variant">min</span>
+            </div>
+            <p class="font-label-sm text-[10px] text-on-surface-variant/60 mt-md">Across all focus history</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white border border-outline-variant p-lg rounded-xl hover:border-primary transition-colors">
+            <div class="flex justify-between items-start mb-md">
+              <span class="material-symbols-outlined text-primary-fixed-dim bg-primary/5 p-xs rounded-lg" data-icon="do_not_disturb_on">do_not_disturb_on</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Active</span>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Today's Intercepts</p>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-headline-lg text-headline-lg text-primary" id="ii-metric-blocked-today">0</span>
+            </div>
+            <p class="font-label-sm text-[10px] text-on-surface-variant/60 mt-md">Algorithmic feeds blocked</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="bg-white border border-outline-variant p-lg rounded-xl hover:border-primary transition-colors">
+            <div class="flex justify-between items-start mb-md">
+              <span class="material-symbols-outlined text-primary-fixed-dim bg-primary/5 p-xs rounded-lg" data-icon="security">security</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Global</span>
+            </div>
+            <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Total Intercepts</p>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-headline-lg text-headline-lg text-primary" id="ii-metric-blocked-total">0</span>
+            </div>
+            <p class="font-label-sm text-[10px] text-on-surface-variant/60 mt-md">Across all platforms</p>
+          </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="bg-white border border-outline-variant rounded-xl p-xl">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+            <div>
+              <h4 class="font-headline-md text-headline-md text-primary">Weekly Intercept Activity</h4>
+              <p class="font-body-md text-body-md text-on-surface-variant">Daily breakdown of recommendations blocked over the last 7 days</p>
+            </div>
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-md">
+              <div class="flex items-center gap-xs">
+                <div class="w-3 h-3 rounded-full bg-error"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">YouTube</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Instagram</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <div class="w-3 h-3 rounded-full bg-secondary"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Twitter / X</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Custom Sites</span>
+              </div>
+            </div>
+          </div>
+          <!-- Chart Area -->
+          <div class="h-80 w-full relative flex items-end justify-between px-md pb-xs">
+            <!-- Y-Axis Labels -->
+            <div class="absolute left-0 top-0 h-full flex flex-col justify-between text-on-surface-variant/40 font-label-sm text-[10px] -ml-lg pr-md border-r border-outline-variant" style="width: 32px; box-sizing: border-box; text-align: left;">
+              <span id="ii-chart-y-4">20</span>
+              <span id="ii-chart-y-3">15</span>
+              <span id="ii-chart-y-2">10</span>
+              <span id="ii-chart-y-1">5</span>
+              <span id="ii-chart-y-0">0</span>
+            </div>
+            <!-- Chart Content (Empty State) -->
+            <div class="flex-grow flex items-center justify-center h-full" id="ii-chart-empty">
+              <div class="text-center opacity-30 select-none">
+                <span class="material-symbols-outlined text-[64px]" data-icon="bar_chart">bar_chart</span>
+                <p class="font-label-sm text-label-sm mt-md">Start your first focus session to see data</p>
+              </div>
+            </div>
+            <!-- Dynamic Chart Bars Wrapper -->
+            <div class="w-full h-full pl-[40px] pr-[10px] flex items-end justify-around hidden" id="ii-chart-bars">
+              <!-- Dynamic bars will be injected here as vertical CSS column segments -->
+            </div>
+            <!-- X-Axis Labels -->
+            <div class="absolute bottom-0 left-0 w-full flex justify-around items-center pt-md transform translate-y-full border-t border-outline-variant pl-[40px] pr-[10px]" id="ii-chart-x-axis">
+              <!-- Dynamic labels will be injected here -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: Platform Rules -->
+      <div id="ii-tab-platforms" class="ii-tab-panel space-y-xl">
+        <div class="space-y-lg max-w-3xl">
+          <!-- YouTube Card -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md">
+            <div class="flex justify-between items-center border-b border-outline-variant pb-md">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-primary">YouTube Focus Rules</h3>
+                <p class="text-body-md text-on-surface-variant">Block feeds, shorts, and recommendation modules</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="ii-rule-yt-enabled" class="sr-only peer">
+                <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </div>
+            
+            <div class="space-y-md pt-xs">
+              <label class="flex items-start gap-md cursor-pointer select-none">
+                <input type="checkbox" id="ii-rule-yt-hide-subs" class="mt-1 rounded border-outline-variant text-primary focus:ring-primary/20">
+                <div class="flex flex-col">
+                  <span class="font-bold text-on-surface">Hide Subscriptions Feed</span>
+                  <span class="text-sm text-on-surface-variant">Removes subscription grid items completely, restricting access to search only.</span>
+                </div>
+              </label>
+              <div class="flex flex-col gap-xs">
+                <label for="ii-rule-yt-message" class="text-sm font-bold text-on-surface-variant">Custom Overlay Message</label>
+                <input type="text" id="ii-rule-yt-message" class="w-full bg-transparent border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-body-md" placeholder="You came here for a specific video. Use Search.">
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram Card -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md">
+            <div class="flex justify-between items-center border-b border-outline-variant pb-md">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-primary">Instagram Focus Rules</h3>
+                <p class="text-body-md text-on-surface-variant">Redirect home feed to Inbox, block Explore and Reels</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="ii-rule-ig-enabled" class="sr-only peer">
+                <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </div>
+            
+            <div class="space-y-md pt-xs">
+              <p class="text-body-md text-on-surface-variant bg-surface-container px-md py-sm rounded-lg border-l-4 border-primary">
+                Whenever Instagram is opened, users will automatically redirect to their DM/Inbox.
+              </p>
+              <div class="flex flex-col gap-xs">
+                <label for="ii-rule-ig-message" class="text-sm font-bold text-on-surface-variant">Custom Overlay Message (Reels / Explore)</label>
+                <input type="text" id="ii-rule-ig-message" class="w-full bg-transparent border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-body-md" placeholder="Instagram is being used as a communication tool, not an entertainment platform.">
+              </div>
+            </div>
+          </div>
+
+          <!-- Twitter/X Card -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md">
+            <div class="flex justify-between items-center border-b border-outline-variant pb-md">
+              <div>
+                <h3 class="font-headline-md text-headline-md text-primary">Twitter / X Focus Rules</h3>
+                <p class="text-body-md text-on-surface-variant">Redirect feed to Profile, block trends and lists</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="ii-rule-tw-enabled" class="sr-only peer">
+                <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+              </label>
+            </div>
+            
+            <div class="space-y-md pt-xs">
+              <p class="text-body-md text-on-surface-variant bg-surface-container px-md py-sm rounded-lg border-l-4 border-primary">
+                Whenever X is opened, users will automatically redirect to their own profile page.
+              </p>
+              <div class="flex flex-col gap-xs">
+                <label for="ii-rule-tw-message" class="text-sm font-bold text-on-surface-variant">Custom Overlay Message (Home / Explore)</label>
+                <input type="text" id="ii-rule-tw-message" class="w-full bg-transparent border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-body-md" placeholder="X is being used as a publishing tool, not a consumption platform.">
+              </div>
+            </div>
+          </div>
+
+          <button id="ii-save-platform-settings" class="bg-primary text-on-primary font-bold text-label-sm px-xl py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all">Save Rules</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: Custom Block Lists -->
+      <div id="ii-tab-custom-rules" class="ii-tab-panel space-y-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <!-- Block List Card -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl flex flex-col min-h-[420px]">
+            <h3 class="font-headline-md text-headline-md text-primary mb-xs">Custom Block List</h3>
+            <p class="text-body-md text-on-surface-variant mb-lg">Block access to specific domains or URLs during active focus slots</p>
+            
+            <div class="flex gap-md mb-lg">
+              <input type="text" id="ii-block-input" class="flex-grow bg-transparent border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-body-md" placeholder="e.g. reddit.com, facebook.com">
+              <button id="ii-btn-add-block" class="bg-primary text-on-primary font-bold px-lg py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all">Add</button>
+            </div>
+            
+            <div class="flex-grow bg-surface-container-low border border-outline-variant border-dashed rounded-lg p-md flex flex-wrap gap-xs align-content-start overflow-y-auto max-h-64" id="ii-block-list-tags">
+              <!-- Dynamic block list tags go here -->
+            </div>
+          </div>
+
+          <!-- Allow List Card -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl flex flex-col min-h-[420px]">
+            <h3 class="font-headline-md text-headline-md text-primary mb-xs">Custom Allow List</h3>
+            <p class="text-body-md text-on-surface-variant mb-lg">Allowed page paths that bypass block overrides (exceptions)</p>
+            
+            <div class="flex gap-md mb-lg">
+              <input type="text" id="ii-allow-input" class="flex-grow bg-transparent border border-outline-variant rounded-lg px-md py-sm focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-body-md" placeholder="e.g. reddit.com/r/productivity">
+              <button id="ii-btn-add-allow" class="bg-primary text-on-primary font-bold px-lg py-2 rounded-lg hover:opacity-90 active:scale-95 transition-all">Add</button>
+            </div>
+            
+            <div class="flex-grow bg-surface-container-low border border-outline-variant border-dashed rounded-lg p-md flex flex-wrap gap-xs align-content-start overflow-y-auto max-h-64" id="ii-allow-list-tags">
+              <!-- Dynamic allow list tags go here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- TAB 5: Backup & Import -->
+      <div id="ii-tab-backup" class="ii-tab-panel space-y-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <!-- Export -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md">
+            <h3 class="font-headline-md text-headline-md text-primary">Export Configuration</h3>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">
+              Download a complete JSON file backing up your focus streak, platform preferences, schedules, and custom allow/block list rules.
+            </p>
+            <button id="ii-btn-export" class="bg-primary text-on-primary font-bold px-xl py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all">Export JSON</button>
+          </div>
+          
+          <!-- Import -->
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md flex flex-col justify-between">
+            <div class="space-y-md">
+              <h3 class="font-headline-md text-headline-md text-primary">Import Configuration</h3>
+              <p class="text-body-md text-on-surface-variant leading-relaxed">
+                Restore configurations from a previously downloaded JSON file. This action will overwrite your current settings.
+              </p>
+              
+              <div class="flex items-center gap-md">
+                <input type="file" id="ii-import-file" accept=".json" class="hidden">
+                <button id="ii-btn-trigger-import" class="bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-bold px-lg py-2.5 rounded-lg transition-colors">Choose File</button>
+                <span id="ii-import-filename" class="text-sm text-on-surface-variant truncate max-w-[20rem]">No file selected</span>
+              </div>
+            </div>
+            
+            <button id="ii-btn-import" class="w-full bg-error text-on-error font-bold py-3 rounded-lg hover:opacity-90 active:scale-95 transition-all disabled:opacity-50 disabled:pointer-events-none mt-md" disabled>Load Backup</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Help & Support -->
+      <div id="ii-tab-help" class="ii-tab-panel space-y-xl">
+        <div class="max-w-3xl space-y-lg">
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-md">
+            <h3 class="font-headline-md text-headline-md text-primary">Help &amp; Support</h3>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">
+              Have questions about how to configure schedules or how the blocker functions? Read our FAQs below or contact support.
+            </p>
+          </div>
+
+          <div class="bg-white border border-outline-variant rounded-xl p-xl space-y-lg">
+            <h4 class="font-headline-md text-headline-md text-primary">Frequently Asked Questions</h4>
+            
+            <div class="space-y-md divide-y divide-outline-variant">
+              <div class="pt-md">
+                <h5 class="font-bold text-on-surface text-body-lg mb-sm">How does the blocker work?</h5>
+                <p class="text-body-md text-on-surface-variant">
+                  Intentional Internet detects when supported platforms (YouTube, Instagram, X/Twitter) are loaded and strips recommendation algorithms, feeds, and infinite scroll widgets on the client side, replacing them with a quiet focus screen.
+                </p>
+              </div>
+              
+              <div class="pt-md">
+                <h5 class="font-bold text-on-surface text-body-lg mb-sm">How do I configure schedules?</h5>
+                <p class="text-body-md text-on-surface-variant">
+                  Navigate to the Focus Schedules tab, choose your start/end times and select active weekdays. When a focus schedule is active, distraction blocking is automatically locked and cannot be bypassed.
+                </p>
+              </div>
+
+              <div class="pt-md">
+                <h5 class="font-bold text-on-surface text-body-lg mb-sm">Can I temporarily pause the blocking?</h5>
+                <p class="text-body-md text-on-surface-variant">
+                  Yes, you can click the extension toolbar icon and select a bypass duration (e.g. 15 minutes or 1 hour). Note that this pause option is completely disabled if a focus schedule is active.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>

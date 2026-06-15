@@ -1,0 +1,25 @@
+/* Instagram algorithmic content blockers */
+
+/* Hide Reels and Explore links in the sidebar */
+html.ii-blocking-active a[href="/explore/"],
+html.ii-blocking-active a[href="/reels/"],
+html.ii-blocking-active a[href^="/explore/"] {
+  display: none !important;
+}
+
+/* Hide suggested panels/people side column on desktop */
+html.ii-blocking-active div:has(a[href*="/explore/people/"]) {
+  display: none !important;
+}
+
+/* Hide the main timeline feed and stories tray on the homepage if it renders */
+html.ii-blocking-active main[role="main"] div._a9-z,
+html.ii-blocking-active main[role="main"] div._acac,
+html.ii-blocking-active main[role="main"] article:not([class*="direct"]) {
+  display: none !important;
+}
+
+/* Hide Threads badge or explore panels */
+html.ii-blocking-active a[href*="threads.net"] {
+  display: none !important;
+}

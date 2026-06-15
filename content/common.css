@@ -1,0 +1,302 @@
+/* Common styles for Intentional Internet matching light modern theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Hanken+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --ii-background: #f7f9fb;
+  --ii-surface-container-low: #f2f4f6;
+  --ii-on-primary-fixed-variant: #2e4b54;
+  --ii-inverse-on-surface: #eff1f3;
+  --ii-surface-variant: #e0e3e5;
+  --ii-on-tertiary-fixed-variant: #5e402a;
+  --ii-surface-bright: #f7f9fb;
+  --ii-surface-tint: #46636c;
+  --ii-on-tertiary: #ffffff;
+  --ii-error-container: #ffdad6;
+  --ii-on-secondary: #ffffff;
+  --ii-surface-container: #eceef0;
+  --ii-tertiary-fixed: #ffdcc5;
+  --ii-on-secondary-fixed: #0b1c30;
+  --ii-inverse-surface: #2d3133;
+  --ii-inverse-primary: #adcbd6;
+  --ii-outline-variant: #c1c7ca;
+  --ii-tertiary: #442915;
+  --ii-surface-container-lowest: #ffffff;
+  --ii-primary-container: #2d4a53;
+  --ii-tertiary-container: #5d3f29;
+  --ii-secondary-fixed: #d3e4fe;
+  --ii-on-secondary-container: #54647a;
+  --ii-primary-fixed: #c9e8f3;
+  --ii-surface: #f7f9fb;
+  --ii-secondary: #505f76;
+  --ii-on-primary: #ffffff;
+  --ii-on-surface: #191c1e;
+  --ii-on-surface-variant: #42484a;
+  --ii-surface-dim: #d8dadc;
+  --ii-surface-container-high: #e6e8ea;
+  --ii-on-error-container: #93000a;
+  --ii-on-background: #191c1e;
+  --ii-on-tertiary-container: #d5ab8f;
+  --ii-on-primary-container: #9ab9c3;
+  --ii-surface-container-highest: #e0e3e5;
+  --ii-primary: #15333c;
+  --ii-error: #ba1a1a;
+  --ii-secondary-fixed-dim: #b7c8e1;
+  --ii-on-primary-fixed: #001f27;
+  --ii-primary-fixed-dim: #adcbd6;
+  --ii-tertiary-fixed-dim: #e9bea1;
+  --ii-on-tertiary-fixed: #2d1604;
+  --ii-secondary-container: #d0e1fb;
+  --ii-outline: #72787b;
+  --ii-on-error: #ffffff;
+  --ii-on-secondary-fixed-variant: #38485d;
+}
+
+/* Base overlay styling */
+.ii-focus-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: var(--ii-background) !important;
+  color: var(--ii-on-background) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  z-index: 9999999999 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* SVG Icon styling */
+.ii-icon {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 0.2s ease !important;
+}
+
+.ii-icon:hover {
+  transform: scale(1.1) !important;
+}
+
+/* Header */
+.ii-header {
+  width: 100% !important;
+  padding: 16px 24px !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.ii-brand-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.ii-brand-icon-target {
+  color: var(--ii-primary) !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.ii-brand-text {
+  font-family: 'Hanken Grotesk', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: var(--ii-primary) !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Main */
+.ii-main {
+  flex-grow: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 64px 24px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.ii-content-container {
+  width: 100% !important;
+  max-width: 576px !important; /* max-w-xl */
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  animation: iiFadeIn 0.5s ease-out !important;
+}
+
+/* Hero Messaging */
+.ii-hero-messaging {
+  text-align: center !important;
+  margin-bottom: 40px !important; /* mb-xl */
+}
+
+.ii-hero-icon-container {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background-color: var(--ii-surface-container) !important;
+  margin-bottom: 16px !important; /* mb-md */
+  border: 1px solid var(--ii-outline-variant) !important;
+}
+
+.ii-hero-icon-target {
+  color: var(--ii-primary) !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.ii-hero-title {
+  font-family: 'Hanken Grotesk', sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  color: var(--ii-primary) !important;
+  margin: 0 0 4px 0 !important; /* mb-xs */
+  letter-spacing: -0.01em !important;
+}
+
+.ii-hero-tagline {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--ii-secondary) !important;
+  margin: 0 0 24px 0 !important; /* mb-lg */
+}
+
+.ii-hero-message {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 18px !important;
+  color: var(--ii-on-surface-variant) !important;
+  max-width: 448px !important;
+  margin: 0 auto !important;
+  line-height: 28px !important;
+}
+
+/* Focus Search Bar container */
+.ii-search-container {
+  display: flex !important;
+  width: 100% !important;
+  background-color: #ffffff !important;
+  border-radius: 12px !important; /* rounded-xl */
+  border: 1px solid var(--ii-outline-variant) !important;
+  padding: 8px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  transition: all 0.3s ease !important;
+}
+
+.ii-search-container:focus-within {
+  border-color: var(--ii-primary) !important;
+  box-shadow: 0 0 0 4px rgba(21, 51, 60, 0.1) !important;
+}
+
+.ii-search-icon-wrapper {
+  padding-left: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  color: var(--ii-outline) !important;
+}
+
+.ii-search-input-field {
+  flex-grow: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--ii-on-background) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 18px !important;
+  padding: 8px 0 !important;
+  width: 10px !important; /* Avoid input overflow in flex wrapper */
+  box-shadow: none !important;
+}
+
+.ii-search-submit-btn {
+  background-color: var(--ii-primary) !important;
+  color: var(--ii-on-primary) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 8px 24px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.ii-search-submit-btn:hover {
+  opacity: 0.9 !important;
+}
+
+.ii-search-submit-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Quick Navigation */
+.ii-quick-nav {
+  margin-top: 40px !important; /* mt-xl */
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 16px !important;
+}
+
+.ii-quick-nav-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 8px 24px !important;
+  border-radius: 9999px !important; /* rounded-full */
+  border: 1px solid var(--ii-outline-variant) !important;
+  background-color: var(--ii-surface-container-low) !important;
+  color: var(--ii-secondary) !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+}
+
+.ii-quick-nav-link:hover {
+  background-color: var(--ii-surface-container) !important;
+  color: var(--ii-primary) !important;
+}
+
+.ii-quick-nav-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.ii-quick-nav-text {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.05em !important;
+}
+
+@keyframes iiFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}

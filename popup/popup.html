@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Intentional Internet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="ii-popup">
+    <!-- Header -->
+    <header class="ii-header">
+      <div class="ii-header-left">
+        <svg class="ii-popup-logo" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="36" fill="none" stroke="#10b981" stroke-width="6" opacity="0.3"/>
+          <circle cx="64" cy="64" r="22" fill="none" stroke="#10b981" stroke-width="5"/>
+          <circle cx="64" cy="64" r="8" fill="#10b981"/>
+        </svg>
+        <span class="ii-header-title">Intentional Internet</span>
+      </div>
+      <button id="ii-open-dashboard" class="ii-icon-btn" title="Open Settings Dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </header>
+
+    <!-- Main Switch -->
+    <div class="ii-status-section">
+      <div class="ii-status-label-group">
+        <span id="ii-status-text" class="ii-status-text">Focus Active</span>
+        <span id="ii-status-subtext" class="ii-status-subtext">Blocking algorithms</span>
+      </div>
+      <label class="ii-switch">
+        <input type="checkbox" id="ii-global-toggle" checked>
+        <span class="ii-slider"></span>
+      </label>
+    </div>
+
+    <!-- Platform Settings -->
+    <div class="ii-section-title">Platforms</div>
+    <div class="ii-platforms-list">
+      <div class="ii-platform-item">
+        <div class="ii-platform-name">
+          <svg class="ii-platform-icon youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.508 9.388.508 9.388.508s7.517 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>YouTube</span>
+        </div>
+        <label class="ii-switch ii-switch-sm">
+          <input type="checkbox" id="ii-toggle-youtube" checked>
+          <span class="ii-slider"></span>
+        </label>
+      </div>
+
+      <div class="ii-platform-item">
+        <div class="ii-platform-name">
+          <svg class="ii-platform-icon instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </div>
+        <label class="ii-switch ii-switch-sm">
+          <input type="checkbox" id="ii-toggle-instagram" checked>
+          <span class="ii-slider"></span>
+        </label>
+      </div>
+
+      <div class="ii-platform-item">
+        <div class="ii-platform-name">
+          <svg class="ii-platform-icon twitter" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X / Twitter</span>
+        </div>
+        <label class="ii-switch ii-switch-sm">
+          <input type="checkbox" id="ii-toggle-twitter" checked>
+          <span class="ii-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Bypass Settings -->
+    <div class="ii-section-title">Focus Control</div>
+    <div class="ii-bypass-panel">
+      <!-- Active state -->
+      <div id="ii-bypass-active-section" class="ii-bypass-active-section" style="display:none;">
+        <span class="ii-bypass-active-title">Bypass Active</span>
+        <span id="ii-bypass-countdown" class="ii-bypass-countdown">00:00</span>
+        <button id="ii-btn-end-bypass" class="ii-btn-danger">Resume Block</button>
+      </div>
+      <!-- Inactive state -->
+      <div id="ii-bypass-inactive-section" class="ii-bypass-inactive-options">
+        <span class="ii-bypass-label">Temporary Bypass:</span>
+        <div class="ii-bypass-buttons">
+          <button class="ii-bypass-btn" data-time="900000">15m</button>
+          <button class="ii-bypass-btn" data-time="3600000">1h</button>
+          <button class="ii-bypass-btn" data-time="7200000">2h</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Stats -->
+    <div class="ii-section-title">Today's Focus</div>
+    <div class="ii-stats-grid">
+      <div class="ii-stat-card">
+        <span id="ii-stat-blocked" class="ii-stat-val">0</span>
+        <span class="ii-stat-lbl">Blocked</span>
+      </div>
+      <div class="ii-stat-card">
+        <span id="ii-stat-saved" class="ii-stat-val">0m</span>
+        <span class="ii-stat-lbl">Time Saved</span>
+      </div>
+      <div class="ii-stat-card">
+        <span id="ii-stat-streak" class="ii-stat-val">0d</span>
+        <span class="ii-stat-lbl">Streak</span>
+      </div>
+    </div>
+
+    <!-- Footer link -->
+    <footer class="ii-footer">
+      <button id="ii-btn-dashboard" class="ii-footer-link-btn">
+        View Full Analytics &amp; Settings &rarr;
+      </button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

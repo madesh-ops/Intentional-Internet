@@ -1,0 +1,50 @@
+/* YouTube algorithmic content blockers */
+
+/* Hide Home Page content feed */
+html.ii-blocking-active ytd-browse[page-subtype="home"] #primary,
+html.ii-blocking-active ytd-browse[page-subtype="home"] #contents,
+html.ii-blocking-active ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* Hide Sidebar / Watch Next recommended videos */
+html.ii-blocking-active #related,
+html.ii-blocking-active ytd-watch-next-secondary-results-renderer,
+html.ii-blocking-active #items.ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* Hide YouTube Shorts in sidebar navigation */
+html.ii-blocking-active ytd-guide-entry-renderer:has(a[href*="/shorts"]),
+html.ii-blocking-active ytd-mini-guide-entry-renderer:has(a[href*="/shorts"]) {
+  display: none !important;
+}
+
+/* Hide YouTube Shorts main container/page */
+html.ii-blocking-active ytd-shorts,
+html.ii-blocking-active #shorts-container,
+html.ii-blocking-active ytd-reel-video-renderer {
+  display: none !important;
+}
+
+/* Hide End-screen recommendations */
+html.ii-blocking-active .ytp-ce-element,
+html.ii-blocking-active .videowall-endscreen,
+html.ii-blocking-active .ytp-endscreen-content,
+html.ii-blocking-active .ytp-show-tiles,
+html.ii-blocking-active .ytp-upnext,
+html.ii-blocking-active .ytp-autonav-endscreen-upnext-container {
+  display: none !important;
+}
+
+/* Hide Trending section */
+html.ii-blocking-active ytd-guide-entry-renderer:has(a[href*="/feed/trending"]),
+html.ii-blocking-active ytd-mini-guide-entry-renderer:has(a[href*="/feed/trending"]) {
+  display: none !important;
+}
+
+/* Hides the feed container for subscriptions if requested */
+html.ii-blocking-active.ii-hide-subscriptions ytd-browse[page-subtype="subscriptions"] #primary,
+html.ii-blocking-active.ii-hide-subscriptions ytd-browse[page-subtype="subscriptions"] #contents {
+  display: none !important;
+}

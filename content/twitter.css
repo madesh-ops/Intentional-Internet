@@ -1,0 +1,25 @@
+/* Twitter/X algorithmic content blockers */
+
+/* Hide Explore navigation in sidebar */
+html.ii-blocking-active a[href="/explore"] {
+  display: none !important;
+}
+
+/* Hide right sidebar widgets (Trends, Who to Follow) but keep the sidebar structure if search is needed */
+html.ii-blocking-active [data-testid="sidebarColumn"] section,
+html.ii-blocking-active [data-testid="sidebarColumn"] aside,
+html.ii-blocking-active [data-testid="sidebarColumn"] div:has(> aside),
+html.ii-blocking-active [data-testid="sidebarColumn"] div:has(> nav[aria-label="Footer"]) {
+  display: none !important;
+}
+
+/* Hide "For you" / "Following" tabs header at the top of the timeline */
+html.ii-blocking-active nav[role="tablist"] {
+  display: none !important;
+}
+
+/* Hide recommended topic carousels or follow prompts in the main timeline */
+html.ii-blocking-active [data-testid="primaryColumn"] aside,
+html.ii-blocking-active [data-testid="primaryColumn"] [data-testid="UserCell"] {
+  display: none !important;
+}
