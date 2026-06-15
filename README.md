@@ -4,6 +4,15 @@ Intentional Internet is a browser extension for Chrome and Edge that helps you u
 
 It blocks or hides recommendation-heavy surfaces on YouTube, Instagram, and Twitter/X, gives you a simple popup to toggle focus mode, and includes a dashboard for managing your preferences and reviewing basic stats.
 
+
+## User Interface
+
+<img width="1351" height="723" alt="image" src="https://github.com/user-attachments/assets/01b7a1a5-17c4-4960-922d-a48ec765194f" />
+
+### Dashboard UI
+
+<img width="1342" height="685" alt="image" src="https://github.com/user-attachments/assets/e80873e3-71f4-4664-80fc-7aadffdba00b" />
+
 ## What the extension does
 
 - Blocks feeds, reels, recommendations, and other distraction-heavy content on supported platforms
